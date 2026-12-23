@@ -36,6 +36,7 @@
           if (typeof url === 'string' && url.indexOf('script.google.com/macros') !== -1 && opts && opts.method === 'POST') {
             var o = {}; try { o = JSON.parse(opts.body || '{}'); } catch (e) {}
             var val = Number(o.total) || PRICE;
+            try { localStorage.setItem('sl_last_order', JSON.stringify({ id: o.order_id || '', total: val, t: Date.now() })); } catch (e) {}
             var data = { content_name: 'SkinLean Pro', content_ids: ['skinlean-pro'], content_type: 'product', value: val, currency: CUR };
             fbq('track', 'Lead', data, { eventID: 'lead-' + (o.order_id || Date.now()) });
             fbq('track', 'InitiateCheckout', data, { eventID: 'ic-' + (o.order_id || Date.now()) });
