@@ -1,6 +1,52 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+  <!-- Meta Pixel (SkinLean Pixel) -->
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1172789052023430');
+  fbq('track', 'PageView');
+  (function () {
+    var PRICE = 289.90, CUR = 'ILS', viewed = false;
+    // ViewContent: once, when the order section is first seen
+    function watchOrder() {
+      var el = document.getElementById('order');
+      if (!el || !('IntersectionObserver' in window)) return false;
+      new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && !viewed) {
+            viewed = true; obs.disconnect();
+            fbq('track', 'ViewContent', { content_name: 'SkinLean Pro', content_type: 'product', content_ids: ['skinlean-pro'], value: PRICE, currency: CUR });
+          }
+        });
+      }, { threshold: 0.3 }).observe(el);
+      return true;
+    }
+    var tries = 0, iv = setInterval(function () { if (watchOrder() || ++tries > 40) clearInterval(iv); }, 500);
+    // Lead + InitiateCheckout: when the order form is sent (just before the Grow payment page)
+    var origFetch = window.fetch;
+    if (origFetch) {
+      window.fetch = function (url, opts) {
+        try {
+          if (typeof url === 'string' && url.indexOf('script.google.com/macros') !== -1 && opts && opts.method === 'POST') {
+            var o = {}; try { o = JSON.parse(opts.body || '{}'); } catch (e) {}
+            var val = Number(o.total) || PRICE;
+            var data = { content_name: 'SkinLean Pro', content_ids: ['skinlean-pro'], content_type: 'product', value: val, currency: CUR };
+            fbq('track', 'Lead', data, { eventID: 'lead-' + (o.order_id || Date.now()) });
+            fbq('track', 'InitiateCheckout', data, { eventID: 'ic-' + (o.order_id || Date.now()) });
+          }
+        } catch (e) {}
+        return origFetch.apply(this, arguments);
+      };
+    }
+  })();
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1172789052023430&ev=PageView&noscript=1"/></noscript>
+  <!-- End Meta Pixel -->
   <meta charset="utf-8">
   <title>SkinLean | מכשיר לצלוליט – לעור חלק, מתוח וזוהר</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
