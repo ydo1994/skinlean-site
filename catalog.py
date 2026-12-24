@@ -5,4 +5,6 @@ PRODUCTS=[
  dict(name='שמן עיסוי',kind='להחלקה נוחה עם המכשיר',line='בקבוקון אחד, 2 או 3.',price='מ-59.90 ₪',img=('oil-1',500),href='/oil',status='in'),
  dict(name='שם המוצר',kind='מקום שמור',line='כאן יופיע תיאור קצר של המוצר.',img=None,status='soon'),
  dict(name='שם המוצר',kind='מקום שמור',line='כאן יופיע תיאור קצר של המוצר.',img=None,status='soon'),
+ dict(name='שם המוצר',kind='מקום שמור',line='כאן יופיע תיאור קצר של המוצר.',img=None,status='soon'),
+ dict(name='שם המוצר',kind='מקום שמור',line='כאן יופיע תיאור קצר של המוצר.',img=None,status='soon'),
 ]
