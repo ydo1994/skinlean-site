@@ -182,11 +182,10 @@ rep('.m-sec{padding:84px 24px !important}','.m-sec{padding:52px 20px !important}
 rep('.m-sec:not(#faq) > div{gap:48px !important}','.m-sec:not(#faq):not(#legal) > div{gap:22px !important}')
 rep('html{scroll-padding-top:110px}','html{scroll-padding-top:100px}')
 from store import store,CSS
-css=open('blue4.css').read()+CSS
-t,_n=re.subn(r'<span class="sl-logo".*?</span></span>(?=</span>)','<img class="logo-s" src="/media/logo.svg" alt="">',t,flags=re.S); assert _n>=1,_n
+css=re.sub(r'border-radius:(2[0-9]|3[0-9])px','border-radius:14px',open('blue4.css').read()+CSS)
 i=t.index('</helmet>'); i=t.rindex('</style>',0,i); t=t[:i]+css+t[i:]
 # גווני תכלת קרירים ועמוקים יותר (במקום התכלת הבהיר)
-LUX={'#EDF7FD':'#EAF2F7','#F3FAFE':'#F1F6F9','#E3F1FA':'#DFEAF1','#CDE8F7':'#C9DCE8','#D3E7F3':'#D3E0E9','#C3E1F2':'#C4D7E3','#B9DDF1':'#B9D0DE','#9CD0EE':'#9FC1D6','#A9DAF5':'#BCD8E8','#A9D3EC':'#A9C6D8','#4FA9DE':'#6A9FC0','#2F86BD':'#3F7799','#2878AC':'#356C8E','#1F78AE':'#356C8E'}
+LUX={'#EDF7FD':'#EAF2F7','#F3FAFE':'#F1F6F9','#E3F1FA':'#DFEAF1','#CDE8F7':'#C9DCE8','#D3E7F3':'#D3E0E9','#C3E1F2':'#C4D7E3','#B9DDF1':'#B9D0DE','#9CD0EE':'#9FC1D6','#A9DAF5':'#BCD8E8','#A9D3EC':'#A9C6D8','#4FA9DE':'#6A9FC0','#2F86BD':'#3F7799','#2878AC':'#356C8E','#1F78AE':'#356C8E','#1C2B5A':'#1F2733','#34426E':'#474F5C','#56628A':'#626A76','#2A3D78':'#323C4B','#3F4C75':'#474F5C','#2B4B86':'#323C4B'}
 def lux(x):
     for a,c in LUX.items(): x=x.replace(a,c).replace(a.lower(),c)
     return x
@@ -237,7 +236,7 @@ ch('id="videos"',('בפעולה</h2>','בפעולה</h2><p style="margin: 0; fon
 f=S['id="faq"']; ask=f[f.index('<div class="ask">'):f.rindex('</div>',0,f.rindex('</section>'))]
 spot=home_hero.replace(STRIP,'').replace('<h1>','<h2>').replace('</h1>','</h2>'); assert STRIP not in spot
 oilc=re.search(r'<a class="oilc".*?</a>',card,re.S)[0]
-home=store(IM,L,STRIP)+card.replace(oilc,'').replace('class="sec card"','class="sec card star"')+WAVE2('#FFFFFF')+about+f'<section class="sec contact"><div class="w">{ask}</div></section>'
+home=store(IM,L,STRIP,SHIELD,TRUCK,WA_I)+f'<section class="sec contact"><div class="w">{ask}</div></section></div>'
 # --- gallery: the shop's info images, redrawn in blue
 def ic(d): return f'<i>{svg(d)}</i>'
 ICO={'vac':'<path d="M4 19c4 0 5-2 5-5a3 3 0 0 1 6 0c0 3 1 5 5 5"></path><path d="M12 9V3M9.500 5.500L12 3l2.500 2.500"></path>','heat':'<path d="M8 20c-3-4 3-6 0-10s0-5 1-6M12 20c-3-4 3-6 0-10s0-5 1-6M16 20c-3-4 3-6 0-10s0-5 1-6"></path>','light':'<circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"></path>','wl':'<path d="M4 10a12 12 0 0 1 16 0M7 13.500a7.500 7.500 0 0 1 10 0M10 17a3 3 0 0 1 4 0"></path>','ctl':'<path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h11M19 17h1"></path><circle cx="16" cy="7" r="2"></circle><circle cx="9" cy="12" r="2"></circle><circle cx="17" cy="17" r="2"></circle>','moon':'<path d="M19 14.500A8 8 0 1 1 10 4.500a6.500 6.500 0 0 0 9 10z"></path>','book':'<path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"></path>'}
@@ -277,7 +276,7 @@ assert 'בלי בישום' not in S['id="faq"']
 S['id="faq"']=S['id="faq"'].replace('ומדריך שימוש בעברית.','ומדריך שימוש בעברית. אפשר להוסיף לערכה בקבוקון שמן נוסף אחד או שניים.')
 guar="""<section class="sec guar"><div class="w"><h2>14 יום לביטול ושנת אחריות</h2><p>14 יום לביטול לפי חוק הגנת הצרכן, ושנת אחריות מלאה על כל תקלה. שאלות? וואטסאפ בעברית, א׳–ה׳ 9:00–18:00.</p></div></section>"""
 spot=spot.replace(L('להזמנת SkinLean Pro'),L('להזמנת SkinLean Pro','cta','#order')).replace(P+'#how','#how')
-prod=buy+spot+S['class="nums"']+ease+how+S['sec tech']+WAVE(PALE)+S['id="know"']+WAVE2('#FFFFFF')+S['sec vs']+S['sec cmp']+WAVE(PALE)+S['id="videos"']+why+S['sec month']+S['sec us']+guar+WAVE(SKY)+S['class="sec order"']+f'<section class="sec oilsec"><div class="w">{oilc}</div></section>'+S['id="faq"']
+prod=buy+spot+S['class="nums"']+ease+how+S['sec tech']+WAVE(PALE)+S['id="know"']+WAVE2('#FFFFFF')+S['sec vs']+S['sec cmp']+WAVE(PALE)+S['id="videos"']+why+S['sec month']+S['sec us']+guar+WAVE(SKY)+S['class="sec order"']+card.replace(oilc,'').replace(L('לפרטים ולהזמנה'),CTAP).replace('class="sec card"','class="sec card star"')+f'<section class="sec oilsec"><div class="w">{oilc}</div></section>'+S['id="faq"']
 prod=prod.replace('class="sec know"','class="sec know tint"')
 REV=['אחרי שנים של התמודדות עם צלוליט, סוף סוף מצאתי שגרת טיפוח שמתאימה לי. מאז שהתחלתי להשתמש במכשיר, העור שלי נראה אחיד יותר, חלק יותר ומטופח יותר.','תמיד הפריע לי שהעור ברגליים נראה פחות מוצק. אחרי כמה שבועות של שימוש במכשיר, אני מרגישה שהעור נראה חלק יותר ומוצק יותר. הטיפול כבר הפך לחלק משגרת הטיפוח שלי.','הצלוליט בירכיים תמיד גרם לי להרגיש פחות בנוח. מאז שהכנסתי את המכשיר לשגרת הטיפוח שלי, אני מרגישה שהעור נראה חלק יותר ושאני מרגישה יותר בנוח עם עצמי.','אחרי 3 שימושים אני כבר רואה הבדל. אפילו בעלי אמר, בלי שביקשתי, שהוא רואה הבדל במיצוק העור. רמה 1 בינתיים מספיקה לי. ממליצה.','התחלתי להשתמש אתמול, והיום הרגליים כבר הרגישו קלות יותר. התחלתי בעוצמה העדינה עד שארגיש בטוחה יותר. אני ממש מרוצה, וממליצה לכולן!','המכשיר עובד טוב, גם בעוצמה 1 הוא מותח את העור יפה. בהחלט ממליצה!','מכשיר מעולה, ממש כמו כוסות רוח אמיתיות. מוצר איכותי מאוד.']
 HL=['סוף סוף מצאתי שגרת טיפוח שמתאימה לי','העור נראה חלק יותר ומוצק יותר','אני מרגישה יותר בנוח עם עצמי','אחרי 3 שימושים אני כבר רואה הבדל','הרגליים כבר הרגישו קלות יותר','הוא מותח את העור יפה','ממש כמו כוסות רוח אמיתיות']
@@ -285,7 +284,6 @@ for x,y in zip(REV,HL): assert y in x,y
 AW=lambda d:svg(f'<path d="{d}"></path>')
 rev=WAVE('#1C2B5A')+f"""<section id="reviews" class="sec rev">{RINGS}<div class="w rh"><h2>מה אומרות רוכשות המוצר</h2><div class="ra"><button type="button" sc-camel-on-click="{{{{revPrev}}}}" aria-label="התגובה הקודמת">{AW('M9 5l7 7-7 7')}</button><button type="button" sc-camel-on-click="{{{{revNext}}}}" aria-label="התגובה הבאה">{AW('M15 5l-7 7 7 7')}</button></div></div><ul class="revs" tabindex="0" aria-label="תגובות של רוכשות, אפשר להחליק הצידה">"""+''.join(f'<li><h3>״{y}״</h3><p>{x}</p><div class="by"><span><svg width="18" height="14" sc-camel-view-box="0 0 34 26" fill="currentColor" aria-hidden="true"><path d="M0 26V14C0 6 5 1 13 0v5c-4 1-6 3-6 7h6v14zM19 26V14c0-8 5-13 13-14v5c-4 1-6 3-6 7h6v14z"></path></svg></span>רוכשת המוצר</div></li>' for x,y in zip(REV,HL))+'</ul><div class="w"><p class="rn">התוצאות אישיות ומשתנות מאדם לאדם, ותלויות בשגרה קבועה.</p></div></section>'
 prod=prod.replace(guar,rev+guar); assert 'sec rev' in prod
-home=home.replace('<section class="sec contact">',rev.replace('מה אומרות רוכשות המוצר','מה אומרות רוכשות SkinLean Pro')+'<section class="sec contact">'); assert 'sec rev' in home
 # --- oil page
 def qa(a,b): return f'<details style="border-top: 1px solid #D3E7F3;"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; font-weight: 700; font-size: 17px">{a}<span class="faq-plus" aria-hidden="true" style="font-size: 26px; font-weight: 300; line-height: 1; color: #4FA9DE">+</span></summary><div style="padding: 0 0 20px; font-size: 16px; line-height: 1.7; color: #3F4C75">{b}</div></details>'
 ost=lambda n,img,a,b:f'<li><div class="vis"><img src="{IM(img,600)}" alt="" loading="lazy"><span class="n num">{n}</span></div><div><h3>{a}</h3><p>{b}</p></div></li>'
@@ -302,6 +300,7 @@ oil=f"""<section id="order" class="sec buy"><div class="w">{gallery(OI)}<div cla
 def nav(x,page):
     x=x.replace('<a href="#product" aria-label="SkinLean"','<a href="/" aria-label="SkinLean"')
     x=re.sub(r'<a href="#know"([^>]*)>חשוב לדעת</a>',r'<a href="/#shop"\1>כל המוצרים</a><a href="/oil"\1>שמן עיסוי</a>',x)
+    if page=='h': x=re.sub(r'<a href="#(?:product|order)"([^>]*)>(?:המכשיר|להזמנה)</a>','',x); x=re.sub(r'(<a href="#know"[^>]*>איך משתמשים</a>)','',x).replace('>שמן עיסוי</a>','>שמנים</a>'); x=re.sub(r'(<a href="/#shop"([^>]*)>כל המוצרים</a>)',r'\1<a href="/product"\2>מכשירים</a>',x)
     own=page in('p','o'); pre='' if own else P
     x=x.replace('href="#product"','href="#order"' if page=='p' else f'href="{P}"').replace('href="#know"',f'href="{pre}#know"').replace('href="#faq"',f'href="{pre}#faq"').replace('href="#order"','href="#order"' if own else f'href="{P}"')
     return x
@@ -371,7 +370,7 @@ def meta(x,T,u):
     x=re.sub(r'<title>.*?</title>',f'<title>{T}</title>',x,count=1,flags=re.S)
     return x.replace('<link rel="canonical" href="https://skinlean.co.il/">',f'<link rel="canonical" href="https://skinlean.co.il/{u}">').replace('<meta property="og:url" content="https://skinlean.co.il/">',f'<meta property="og:url" content="https://skinlean.co.il/{u}">')
 os.makedirs('site2',exist_ok=True); shutil.rmtree('site2'); shutil.copytree('base','site2')
-for x,y in [('st1.jpg','step-oil.jpg'),('st3.jpg','step-glide.jpg'),('st4.jpg','step-release.jpg'),('skinlean-site/media/4fe128bd8622863ae9982f9babf992a3.jpg','step-kit.jpg'),('d/up/glow.jpg','glow.jpg'),('device-cut.png','device-cut.png'),('rubik-he.woff2','rubik-he.woff2'),('rubik-la.woff2','rubik-la.woff2'),('frl-he-400.woff2','frl-he-400.woff2'),('frl-la-400.woff2','frl-la-400.woff2'),('logo-allura.svg','logo.svg')]: shutil.copy(x,'site2/media/'+y)
+for x,y in [('st1.jpg','step-oil.jpg'),('st3.jpg','step-glide.jpg'),('st4.jpg','step-release.jpg'),('skinlean-site/media/4fe128bd8622863ae9982f9babf992a3.jpg','step-kit.jpg'),('d/up/glow.jpg','glow.jpg'),('device-cut.png','device-cut.png'),('rubik-he.woff2','rubik-he.woff2'),('rubik-la.woff2','rubik-la.woff2'),('frl-he-400.woff2','frl-he-400.woff2'),('frl-la-400.woff2','frl-la-400.woff2')]: shutil.copy(x,'site2/media/'+y)
 def nopick(x,app=True):
     def q(a,b):
         nonlocal x
@@ -416,7 +415,8 @@ home_t,prod_t,oil_t=map(nopick,(home_t,prod_t,oil_t)); s=nopick(s[:s.index('<scr
 home_t,prod_t,oil_t=oilfee(home_t,'h'),oilfee(prod_t,'p'),oilfee(oil_t,'o')
 from legal_text import legal
 home_t,prod_t,oil_t=map(legal,(home_t,prod_t,oil_t))
-out('site2/index.html',home_t,s)
+TH='SkinLean | טיפוח גוף בבית'
+out('site2/index.html',meta(home_t,TH,''),meta(s,TH,''))
 for tt,T,u in [(prod_t,'SkinLean Pro — מכשיר ואקום לאזורי צלוליט','product'),(oil_t,'שמן עיסוי טהור — SkinLean','oil')]: out(f'site2/{u}.html',meta(tt,T,u),meta(s,T,u))
 shutil.copy('skinlean-site/thanks.html','site2/thanks.html'); q=open('site2/thanks.html').read().replace('href="/#know"','href="/product#know"'); open('site2/thanks.html','w').write(q)
 q=open('site2/sitemap.xml').read(); print(q); 
