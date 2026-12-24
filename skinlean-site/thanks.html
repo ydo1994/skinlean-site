@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>תודה! ההזמנה התקבלה | SkinLean</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <!-- Meta Pixel (SkinLean Pixel) -->
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1172789052023430');
+  fbq('track', 'PageView');
+  (function () {
+    // Purchase: once per order. The order is saved on the site just before the Grow payment page.
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem('sl_last_order') || 'null'); } catch (e) {}
+    var fresh = o && o.t && (Date.now() - o.t) < 6 * 60 * 60 * 1000; // up to 6 hours after the order form
+    if (fresh && !o.sent) {
+      fbq('track', 'Purchase',
+        { content_name: 'SkinLean Pro', content_ids: ['skinlean-pro'], content_type: 'product', value: Number(o.total) || 289.90, currency: 'ILS' },
+        { eventID: 'purchase-' + (o.id || o.t) });
+      o.sent = true;
+      try { localStorage.setItem('sl_last_order', JSON.stringify(o)); } catch (e) {}
+    }
+    window.__slOrder = o;
+  })();
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1172789052023430&ev=PageView&noscript=1"/></noscript>
+  <!-- End Meta Pixel -->
+  <style>
+    body { margin: 0; background: #EDF7FD; color: #1C2B5A; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 56px 20px; text-align: center; }
+    .logo { font-size: 40px; font-weight: 700; letter-spacing: -0.5px; direction: ltr; }
+    .logo span { color: #2F86BD; }
+    h1 { font-size: 28px; margin: 28px 0 8px; }
+    p { font-size: 17px; line-height: 1.6; margin: 8px 0; }
+    .card { background: #fff; border-radius: 28px; padding: 24px 20px; margin-top: 28px; box-shadow: 0 2px 14px rgba(47,134,189,.12); text-align: right; }
+    .card ul { list-style: none; padding: 0; margin: 0; }
+    .card li { margin: 8px 0; font-size: 16px; }
+    .oid { font-weight: 700; direction: ltr; unicode-bidi: embed; }
+    .btn { display: inline-block; margin-top: 24px; background: #1C2B5A; color: #fff; text-decoration: none; padding: 14px 28px; border-radius: 999px; font-weight: 700; font-size: 16px; }
+    .small { font-size: 14px; opacity: .75; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="logo">skin<span>lean</span></div>
+    <h1>תודה! ההזמנה התקבלה 🤍</h1>
+    <p>ההזמנה שלך בטיפול, ונעדכן אותך בכל שלב.</p>
+    <p id="oid-line" style="display:none">מספר הזמנה: <span class="oid" id="oid"></span></p>
+    <div class="card">
+      <ul>
+        <li>✅ אישור תשלום נשלח למייל שלך</li>
+        <li>✅ נעדכן בוואטסאפ כשהחבילה יוצאת</li>
+        <li>✅ ביטול תוך 14 יום · שנת אחריות</li>
+      </ul>
+    </div>
+    <a class="btn" href="/product#know">איך משתמשים נכון</a>
+    <p class="small">שאלה? כתבי לנו בוואטסאפ <a href="https://wa.me/972548194446" style="color:#1C2B5A">054-8194446</a> או באינסטגרם <a href="https://instagram.com/skinlean.il" style="color:#1C2B5A">@skinlean.il</a></p>
+  </div>
+  <script>
+    try { var o = window.__slOrder; if (o && o.id) { document.getElementById('oid').textContent = o.id; document.getElementById('oid-line').style.display = ''; } } catch (e) {}
+  </script>
+</body>
+</html>

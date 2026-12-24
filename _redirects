@@ -1,0 +1,12 @@
+/products/skinlean-pro /product 301
+/products/skinlean-oil /oil 301
+/products/* /product 301
+/collections/* /product 301
+/cart /product 301
+/pages/contact / 301
+/pages/%D7%90%D7%97%D7%A8%D7%99%D7%95%D7%AA-%D7%95%D7%A9%D7%99%D7%A8%D7%95%D7%AA /#warranty 301
+/pages/%D7%94%D7%A6%D7%94%D7%A8%D7%AA-%D7%A0%D7%92%D7%99%D7%A9%D7%95%D7%AA /#a11y 301
+/pages/* / 301
+/policies/refund-policy /#cancel 301
+/policies/shipping-policy /#shipping 301
+/policies/* / 301
