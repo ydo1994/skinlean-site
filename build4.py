@@ -183,8 +183,15 @@ rep('.m-sec:not(#faq) > div{gap:48px !important}','.m-sec:not(#faq):not(#legal) 
 rep('html{scroll-padding-top:110px}','html{scroll-padding-top:100px}')
 from store import store,CSS
 css=open('blue4.css').read()+CSS
+t,_n=re.subn(r'<span class="sl-logo".*?</span></span>(?=</span>)','<img class="logo-s" src="/media/logo.svg" alt="">',t,flags=re.S); assert _n>=1,_n
 i=t.index('</helmet>'); i=t.rindex('</style>',0,i); t=t[:i]+css+t[i:]
+# גווני תכלת קרירים ועמוקים יותר (במקום התכלת הבהיר)
+LUX={'#EDF7FD':'#EAF2F7','#F3FAFE':'#F1F6F9','#E3F1FA':'#DFEAF1','#CDE8F7':'#C9DCE8','#D3E7F3':'#D3E0E9','#C3E1F2':'#C4D7E3','#B9DDF1':'#B9D0DE','#9CD0EE':'#9FC1D6','#A9DAF5':'#BCD8E8','#A9D3EC':'#A9C6D8','#4FA9DE':'#6A9FC0','#2F86BD':'#3F7799','#2878AC':'#356C8E','#1F78AE':'#356C8E'}
+def lux(x):
+    for a,c in LUX.items(): x=x.replace(a,c).replace(a.lower(),c)
+    return x
 def out(path,tpl,shell):
+    tpl=lux(tpl); shell=lux(shell)
     js=json.dumps(tpl,ensure_ascii=False).replace('</','<\\u002F')
     mm=re.search(r'(<script type="__bundler/template"[^>]*>)(.*?)(</script>)',shell,re.S)
     open(path,'w').write(shell[:mm.start(2)]+js+shell[mm.end(2):])
@@ -318,12 +325,16 @@ KJS=f"""// מוצרים: שלוש ערכות ושלושה מארזי שמן (מ�
     const PAGE = 'pro';
     const GAL = __GALLERY__;
     const kitSel = KITS.find((k) => k.id === this.state.kit) || KITS.find((k) => k.id.indexOf(PAGE) === 0);
+    // ערכה + שמן בסל = מחיר הערכה המשולבת (כמו בעמוד המוצר), וכך גם יש דף תשלום לסכום
+    const bundle = (c) => {{ const to = (a, o, k) => {{ if (c[a] && c[o]) {{ delete c[a]; delete c[o]; c[k] = 1; }} }}; to('pro', 'oil1', 'pro2'); to('pro', 'oil2', 'pro3'); to('pro2', 'oil1', 'pro3'); return c; }};
     const pricePro = kitSel.price;
     const proWas = kitSel.was || kitSel.price;"""
 tr("const pricePro = 289.9;",KJS); tr("const proWas = 349.9;","")
 tr(".concat([{ key: 'pro', tier: 'Pro', label: 'לבן-זהב', img: '/media/4fe128bd8622863ae9982f9babf992a3.jpg', price: pricePro }])",".concat(KITS.map((k) => ({ key: k.id, tier: k.tier, label: k.name, img: k.img, price: k.price })))")
 m=re.search(r"addToCart: \(\) => \{ const k = .*?coStep: 0 \}\); \}",tail); assert m
-tail=tail.replace(m[0],"""addToCart: () => { const c = { ...this.state.cart }; const fam = kitSel.id.slice(0, 3); KITS.forEach((k) => { if (k.id.indexOf(fam) === 0) delete c[k.id]; }); c[kitSel.id] = 1; this.setState({ cart: this.state.done ? { [kitSel.id]: 1 } : c, cartOpen: true, done: '', coStep: 0 }); },
+tail=tail.replace(m[0],"""addToCart: () => { const c = { ...this.state.cart }; const fam = kitSel.id.slice(0, 3); KITS.forEach((k) => { if (k.id.indexOf(fam) === 0) delete c[k.id]; }); c[kitSel.id] = 1; this.setState({ cart: this.state.done ? { [kitSel.id]: 1 } : bundle(c), cartOpen: true, done: '', coStep: 0 }); },
+      addPro: () => { const c = this.state.done ? {} : { ...this.state.cart }; if (!c.pro && !c.pro2 && !c.pro3) c.pro = 1; this.setState({ cart: bundle(c), cartOpen: true, done: '', coStep: 0 }); },
+      addOil: () => { const c = this.state.done ? {} : { ...this.state.cart }; if (!c.oil1 && !c.oil2 && !c.oil3) c.oil1 = 1; this.setState({ cart: bundle(c), cartOpen: true, done: '', coStep: 0 }); },
       revNext: () => { const b = document.querySelector('.revs'); if (b) b.scrollBy({ left: -(b.children[0].clientWidth + 14), behavior: 'smooth' }); },
       revPrev: () => { const b = document.querySelector('.revs'); if (b) b.scrollBy({ left: b.children[0].clientWidth + 14, behavior: 'smooth' }); },
       thumbs: GAL.map((n, i) => ({ src: IMG + n + '_200x200.jpg', l: 'תמונה ' + (i + 1), on: i === (this.state.gIdx || 0) ? 'true' : 'false', go: () => { const el = document.getElementById('g' + i); const box = el && el.parentNode; if (box) box.scrollTo({ left: el.offsetLeft - box.offsetLeft - (box.clientWidth - el.clientWidth) / 2, behavior: 'smooth' }); this.setState({ gIdx: i }); } })),
@@ -360,7 +371,7 @@ def meta(x,T,u):
     x=re.sub(r'<title>.*?</title>',f'<title>{T}</title>',x,count=1,flags=re.S)
     return x.replace('<link rel="canonical" href="https://skinlean.co.il/">',f'<link rel="canonical" href="https://skinlean.co.il/{u}">').replace('<meta property="og:url" content="https://skinlean.co.il/">',f'<meta property="og:url" content="https://skinlean.co.il/{u}">')
 os.makedirs('site2',exist_ok=True); shutil.rmtree('site2'); shutil.copytree('base','site2')
-for x,y in [('st1.jpg','step-oil.jpg'),('st3.jpg','step-glide.jpg'),('st4.jpg','step-release.jpg'),('skinlean-site/media/4fe128bd8622863ae9982f9babf992a3.jpg','step-kit.jpg'),('d/up/glow.jpg','glow.jpg'),('device-cut.png','device-cut.png'),('rubik-he.woff2','rubik-he.woff2'),('rubik-la.woff2','rubik-la.woff2')]: shutil.copy(x,'site2/media/'+y)
+for x,y in [('st1.jpg','step-oil.jpg'),('st3.jpg','step-glide.jpg'),('st4.jpg','step-release.jpg'),('skinlean-site/media/4fe128bd8622863ae9982f9babf992a3.jpg','step-kit.jpg'),('d/up/glow.jpg','glow.jpg'),('device-cut.png','device-cut.png'),('rubik-he.woff2','rubik-he.woff2'),('rubik-la.woff2','rubik-la.woff2'),('frl-he-400.woff2','frl-he-400.woff2'),('frl-la-400.woff2','frl-la-400.woff2'),('logo-allura.svg','logo.svg')]: shutil.copy(x,'site2/media/'+y)
 def nopick(x,app=True):
     def q(a,b):
         nonlocal x

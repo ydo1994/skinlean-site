@@ -4,7 +4,7 @@ def store(IM,L,STRIP):
     c=''
     for p in PRODUCTS:
         soon=p['status']!='in'
-        im=f'<img src="{IM(*p["img"])}" alt="{p["name"]}" loading="lazy">' if p['img'] else '<span class="lph" aria-hidden="true">skin<b>lean</b></span>'
+        im=f'<img src="{IM(*p["img"])}" alt="{p["name"]}" loading="lazy">' if p['img'] else '<span class="lph" aria-hidden="true"><img src="/media/logo.svg" alt=""></span>'
         tag='<em class="tg">בקרוב</em>' if soon else ''
         if soon:
             wa='https://wa.me/972548194446?text='+urllib.parse.quote(f'היי SkinLean, אשמח לעדכון כש{p["name"]} מגיע למלאי')
@@ -12,10 +12,11 @@ def store(IM,L,STRIP):
             media=f'<div class="pi">{im}{tag}</div>'
         else:
             was=f' <s class="num">{p["was"]}</s>' if p.get('was') else ''
-            act=f'<p class="pp"><b class="num">{p["price"]}</b>{was}</p><a class="nt go" href="{p["href"]}">לפרטים ולהזמנה</a>'
+            act=f'<p class="pp"><b class="num">{p["price"]}</b>{was}</p><button type="button" class="nt go" sc-camel-on-click="{{{{{p["add"]}}}}}" aria-label="הוספה לסל: {p["name"]}">הוספה לסל</button><a class="mr" href="{p["href"]}">לפרטים ולהזמנה</a>'
             media=f'<a class="pi" href="{p["href"]}" tabindex="-1">{im}</a>'
-        c+=f'<li class="{"soon" if soon else ""}">{media}<div class="pd"><h3>{p["name"]}</h3><p class="pk">{p["kind"]}</p><p>{p["line"]}</p>{act}</div></li>'
-    hero=f'''<section class="shero"><img src="{IM('l-confidence',900)}" alt="אישה יושבת על כורסה בבית, ולצידה מכשיר SkinLean Pro"><div class="sht"><h1>טיפוח גוף בבית. בלי תורים ובלי מחירי קליניקה.</h1><p>מוצרים שבחרנו בקפידה, משלוח מהארץ ומענה בעברית בוואטסאפ.</p>{L('לכל המוצרים','cta','#shop')}</div></section>'''
+        nm=p['name'] if soon else f'<a href="{p["href"]}">{p["name"]}</a>'
+        c+=f'<li class="{"soon" if soon else ""}">{media}<div class="pd"><h3>{nm}</h3><p class="pk">{p["kind"]}</p><p>{p["line"]}</p>{act}</div></li>'
+    hero=f'''<section class="shero"><picture><source media="(min-width: 761px)" srcset="{IM('hero-d',2400)}"><img src="{IM('hero-m',1200)}" alt="ערכת SkinLean Pro על במה תכולה: מכשיר לבן-זהב, מברשת עיסוי ובקבוקון שמן" fetchpriority="high"></picture><div class="sht"><h1>טיפוח גוף בבית. בלי תורים ובלי מחירי קליניקה.</h1><p>מוצרים שבחרנו בקפידה, משלוח מהארץ ומענה בעברית בוואטסאפ.</p>{L('לכל המוצרים','cta','#shop')}</div></section>'''
     return hero+STRIP.replace('<b>משלוח חינם</b>עד הבית','<b>משלוח חינם</b>לערכות, עד הבית')+f'<section id="shop" class="sec shop"><div class="w"><h2>המוצרים שלנו</h2><ul class="grid">{c}</ul></div></section>'
 CSS='''
 .shero{position:relative;background:#EDF7FD}.shero img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 40%}
@@ -33,4 +34,23 @@ CSS='''
 @media (min-width:761px){.shero{display:grid;grid-template-columns:1fr 1fr;align-items:center}.shero img{aspect-ratio:auto;height:560px}.sht{padding:40px 56px;max-width:600px}.sht .cta{align-self:flex-start;padding-inline:40px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 26px}.pd h3{font-size:22px}.pd p{font-size:16px}}
 .star{background:#EDF7FD}.sec.oilsec{padding:20px 16px 32px}
 .grid .soon:nth-child(3n) .pi{background:#E3F1FA}.grid .soon:nth-child(3n+1) .pi{background:#F1F6FB}
+/* ===== מראה יוקרתי: כותרות סריף, תכלת קריר, לוגו מחובר ===== */
+@font-face{font-family:'FrankR';font-weight:400;font-display:swap;src:url(/media/frl-he-400.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'FrankR';font-weight:400;font-display:swap;src:url(/media/frl-la-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+20AC,U+2122}
+h1,h2,h1 *,h2 *{font-family:'FrankR','Frank Ruhl Libre',Georgia,serif !important;font-weight:400 !important;letter-spacing:0 !important}
+.sec h2,.hero-t h1,.hero-t h2{font-size:clamp(35px,9.4vw,54px);line-height:1.1}
+.logo-s{display:block;height:46px;width:auto}
+.cta,.cta:hover{box-shadow:none}
+.shero{display:block;position:relative;overflow:hidden;background:#D5E5EF}.shero img{width:100%;height:auto;aspect-ratio:1200/2060;object-fit:cover;object-position:50% 100%}
+.sht{position:absolute;inset:0;padding:30px 24px 26px;gap:12px;align-items:center;text-align:center;max-width:none}
+.sht h1{font-size:clamp(34px,9.6vw,44px);line-height:1.08}.sht p{font-size:17px;line-height:1.45;max-width:21em}.sht .cta{margin-top:auto;width:100%}
+h1 .brand,h2 .brand,span.brand h2{font-family:'FrankR',Georgia,serif !important;font-weight:400 !important}
+.cimg,.cimg img{border-radius:8px !important}
+button.nt{width:100%;cursor:pointer;border:0;font-size:16px}.pd h3 a{color:inherit;text-decoration:none}.mr{display:flex;align-items:center;justify-content:center;min-height:44px;color:#1C2B5A;font-size:15px;text-underline-offset:4px;text-decoration-color:#9CD0EE}
+.shop h2{text-align:center;margin-bottom:28px}
+.pi{border-radius:8px;background:#EEF4F8}.lph{background:linear-gradient(200deg,#DCE9F1,#F1F6F9)}.lph img{width:58%;height:auto;margin:auto;opacity:.32;object-fit:contain}
+.tg{background:#fff;color:#1C2B5A}
+.pd h3{font-family:'FrankR',serif !important;font-weight:400 !important;font-size:23px;line-height:1.15}
+.pd .pk{order:-1;font-size:14px}
+@media (min-width:761px){.shero{display:block}.shero img{aspect-ratio:auto;height:min(46vw,680px);min-height:520px;object-position:50% 82%}.sht{inset:0 max(5vw,calc(50% - 560px)) 0 auto;width:min(42%,500px);padding:0;justify-content:center;align-items:flex-start;text-align:start;gap:20px}.sht h1{font-size:clamp(44px,4.6vw,66px)}.sht p{font-size:20px}.sht .cta{margin-top:10px;width:auto;align-self:flex-start;padding-inline:48px}.logo-s{height:58px}.pd h3{font-size:27px}}
 '''

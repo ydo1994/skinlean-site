@@ -23,3 +23,6 @@ with sync_playwright() as p:
     pay(pg,'oil3')
     pg=new();pg.goto(U+'/oil');pg.wait_for_timeout(1500);pg.locator('.bt').screenshot(path='oilbuy.png');pg.locator('.bt .cta').click();pg.wait_for_timeout(300);pg.locator('.cart').screenshot(path='oilcart.png')
     pg.goto(U+'/product');pg.wait_for_timeout(1500);pg.locator('.bt .cta').click();pg.wait_for_timeout(300);print('MIX',pg.locator('.cart').inner_text().replace('\n',' | '));pay(pg,'mix')
+
+    pg=new();pg.goto(U+'/');pg.wait_for_timeout(1500);pg.get_by_role('button',name='הוספה לסל: שמן עיסוי').click();pg.wait_for_timeout(300);print('HOMEADD',pg.locator('.cart').inner_text().replace('\n',' | ')[:150])
+    pg.keyboard.press('Escape');pg.reload();pg.wait_for_timeout(1500);pg.get_by_role('button',name='הוספה לסל: SkinLean Pro').click();pg.wait_for_timeout(300);print(pg.locator('.cart').inner_text().replace('\n',' | ')[:150]);pay(pg,'homeboth')
