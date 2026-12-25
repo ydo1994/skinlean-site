@@ -300,7 +300,7 @@ oil=f"""<section id="order" class="sec buy"><div class="w">{gallery(OI)}<div cla
 def nav(x,page):
     x=x.replace('<a href="#product" aria-label="SkinLean"','<a href="/" aria-label="SkinLean"')
     x=re.sub(r'<a href="#know"([^>]*)>חשוב לדעת</a>',r'<a href="/#shop"\1>כל המוצרים</a><a href="/oil"\1>שמן עיסוי</a>',x)
-    if page=='h': x=re.sub(r'<a href="#(?:product|order)"([^>]*)>(?:המכשיר|להזמנה)</a>','',x); x=re.sub(r'(<a href="#know"[^>]*>איך משתמשים</a>)','',x).replace('>שמן עיסוי</a>','>שמנים</a>'); x=re.sub(r'(<a href="/#shop"([^>]*)>כל המוצרים</a>)',r'\1<a href="/product"\2>מכשירים</a>',x)
+    if page=='h': x=re.sub(r'<a href="#(?:product|order)"([^>]*)>(?:המכשיר|להזמנה)</a>','',x); x=re.sub(r'(<a href="#know"[^>]*>איך משתמשים</a>)','',x).replace('>שמן עיסוי</a>','>שמנים</a>'); x=re.sub(r'(<a href="/#shop"([^>]*)>כל המוצרים</a>)',r'\1<a href="/product"\2>מכשור טיפוח</a>',x)
     own=page in('p','o'); pre='' if own else P
     x=x.replace('href="#product"','href="#order"' if page=='p' else f'href="{P}"').replace('href="#know"',f'href="{pre}#know"').replace('href="#faq"',f'href="{pre}#faq"').replace('href="#order"','href="#order"' if own else f'href="{P}"')
     return x
@@ -415,7 +415,7 @@ home_t,prod_t,oil_t=map(nopick,(home_t,prod_t,oil_t)); s=nopick(s[:s.index('<scr
 home_t,prod_t,oil_t=oilfee(home_t,'h'),oilfee(prod_t,'p'),oilfee(oil_t,'o')
 from legal_text import legal
 home_t,prod_t,oil_t=map(legal,(home_t,prod_t,oil_t))
-TH='SkinLean | טיפוח גוף בבית'
+TH='SkinLean | מכשור טיפוח וביוטי לבית'
 out('site2/index.html',meta(home_t,TH,''),meta(s,TH,''))
 for tt,T,u in [(prod_t,'SkinLean Pro — מכשיר ואקום לאזורי צלוליט','product'),(oil_t,'שמן עיסוי טהור — SkinLean','oil')]: out(f'site2/{u}.html',meta(tt,T,u),meta(s,T,u))
 shutil.copy('skinlean-site/thanks.html','site2/thanks.html'); q=open('site2/thanks.html').read().replace('href="/#know"','href="/product#know"'); open('site2/thanks.html','w').write(q)
