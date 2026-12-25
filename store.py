@@ -25,7 +25,7 @@ def store(IM,L,STRIP,SHIELD,TRUCK,WA_I):
     return '<div class="hm">'+hero+shop+tiles+'<div class="hs hb"><div class="hw">'+STRIP.replace('<b>משלוח חינם</b>עד הבית','<b>משלוח חינם</b>לערכות, עד הבית')+'</div></div>'+ab
 CSS='''
 .shero{position:relative;background:#EDF7FD}.shero img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 40%}
-.sht{padding:26px 22px 34px;display:flex;flex-direction:column;gap:16px;color:#1C2B5A}.sht h1{margin:0;font-family:'RubikV','Rubik',sans-serif;font-size:clamp(33px,9.2vw,56px);line-height:1.1;font-weight:500;letter-spacing:-.01em;text-wrap:balance}.sht p{margin:0;font-size:18px;line-height:1.5;color:#34426E}
+.sht{padding:26px 22px 34px;display:flex;flex-direction:column;gap:16px;color:#1C2B5A}.sht h1{margin:0;font-family:'PlexHe','Rubik',sans-serif;font-size:clamp(33px,9.2vw,56px);line-height:1.1;font-weight:500;letter-spacing:-.01em;text-wrap:balance}.sht p{margin:0;font-size:18px;line-height:1.5;color:#34426E}
 .shop{background:#fff;padding-top:44px !important;padding-bottom:52px !important}.shop h2{margin:0 0 22px}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.grid li{display:flex;flex-direction:column;min-width:0}
 .pi{position:relative;display:block;border-radius:22px;overflow:hidden;background:#EDF7FD;aspect-ratio:1/1}.pi img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
@@ -39,13 +39,12 @@ CSS='''
 @media (min-width:761px){.shero{display:grid;grid-template-columns:1fr 1fr;align-items:center}.shero img{aspect-ratio:auto;height:560px}.sht{padding:40px 56px;max-width:600px}.sht .cta{align-self:flex-start;padding-inline:40px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 26px}.pd h3{font-size:22px}.pd p{font-size:16px}}
 .star{background:#EDF7FD}.sec.oilsec{padding:20px 16px 32px}
 /* ===== מראה יוקרתי: כותרות סריף, תכלת קריר, לוגו מחובר ===== */
-@font-face{font-family:'FrankR';font-weight:400;font-display:swap;src:url(/media/frl-he-400.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:'FrankR';font-weight:400;font-display:swap;src:url(/media/frl-la-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+20AC,U+2122}
-h1,h2,h1 *,h2 *{font-family:'FrankR','Frank Ruhl Libre',Georgia,serif !important;font-weight:400 !important;letter-spacing:0 !important}
+h1,h2,h1 *,h2 *{font-family:'PlexHe',sans-serif !important;font-weight:300 !important;letter-spacing:0 !important}
 .sec h2,.hero-t h1,.hero-t h2{font-size:clamp(33px,8.8vw,50px);line-height:1.1}
+body,button,input,select,textarea{font-variant-numeric:lining-nums;font-feature-settings:'ccmp' 0,'locl' 0,'calt' 0}
 .cta,.cta:hover{box-shadow:none}
 .cta,.cta2,.nt{border-radius:10px !important}
-h1 .brand,h2 .brand{font-family:'FrankR',Georgia,serif !important;font-weight:400 !important}
+h1 .brand,h2 .brand{font-family:'PlexHe',sans-serif !important;font-weight:300 !important}
 /* כותרת עליונה: לוגו קטן בצד, אייקונים מולו */
 header>div:first-child{padding:8px 20px !important;gap:4px !important;min-height:44px}
 header>div:first-child>div{width:auto !important;gap:2px !important}
@@ -53,7 +52,7 @@ header>div:first-child>a{order:0}header>div:first-child>div:first-child{order:2}
 header .sl-logo{font-size:25px !important}
 @media (min-width:1000px){header>div:first-child{min-height:56px}header .sl-logo{font-size:28px !important}.nav-desktop{position:absolute;left:0;right:0;top:0;height:72px;align-items:center;padding:0 !important;gap:30px !important;letter-spacing:0 !important;font-weight:400 !important;pointer-events:none}.nav-desktop a{pointer-events:auto}}
 /* דף הבית */
-.hm{background:#fff;color:#1C2B5A;font-family:'RubikV','Rubik',sans-serif}.hm p{margin:0}.hm ul{list-style:none;margin:0;padding:0}
+.hm{background:#fff;color:#1C2B5A;font-family:'PlexHe','Rubik',sans-serif}.hm p{margin:0}.hm ul{list-style:none;margin:0;padding:0}
 .hw{max-width:1160px;margin:0 auto;padding:0 20px}.hs{padding:52px 0 0}.hm h2{margin:0;font-size:clamp(33px,8.6vw,46px);line-height:1.12;text-wrap:balance}
 .hl{margin-top:10px !important;font-size:17px;line-height:1.5;color:#56628A}
 .hh{background:#F3F5F6}.hh img{display:block;width:100%;aspect-ratio:1/.86;object-fit:cover;object-position:50% 60%}
@@ -64,7 +63,7 @@ header .sl-logo{font-size:25px !important}
 .nt{background:none;border:1px solid #C9D0D6;min-height:44px;font-size:15px;width:100%;box-sizing:border-box;cursor:pointer;color:#1C2B5A}
 .tg{background:#fff;color:#1C2B5A}.lph{font-family:'Quicksand',sans-serif;font-size:21px;font-weight:600;color:#C3CCD3}
 .tl{display:grid;gap:18px;margin-top:24px !important}.tl li{border-radius:12px;overflow:hidden;background:#F3F5F6}.tp{position:relative;display:grid}.tp>*{grid-area:1/1}.tp img{display:block;width:100%;aspect-ratio:1/1.12;object-fit:cover}
-.tt{align-self:end;padding:90px 16px 16px;color:#fff;background:linear-gradient(transparent,rgba(24,28,34,.72))}.hm .tt h3{margin:0 0 6px;font:400 30px/1.12 'FrankR',serif !important}.tt p{font-size:16px;line-height:1.45}
+.tt{align-self:end;padding:90px 16px 16px;color:#fff;background:linear-gradient(transparent,rgba(24,28,34,.72))}.hm .tt h3{margin:0 0 6px;font:400 28px/1.15 'PlexHe',sans-serif !important}.tt p{font-size:16px;line-height:1.45}
 .tt a{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:16px;border-radius:10px;background:#fff;color:#1C2B5A;text-decoration:none;font-weight:500}
 .tn{display:flex;align-items:center;gap:12px;padding:14px 16px;font-size:16px;color:#34426E}.tn svg{flex:none;color:#1C2B5A}.tn b{color:#1C2B5A}
 .hb .strip{border:0;padding:22px 8px;border-radius:12px;background:#F3F5F6}
