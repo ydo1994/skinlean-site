@@ -370,7 +370,7 @@ def meta(x,T,u):
     x=re.sub(r'<title>.*?</title>',f'<title>{T}</title>',x,count=1,flags=re.S)
     return x.replace('<link rel="canonical" href="https://skinlean.co.il/">',f'<link rel="canonical" href="https://skinlean.co.il/{u}">').replace('<meta property="og:url" content="https://skinlean.co.il/">',f'<meta property="og:url" content="https://skinlean.co.il/{u}">')
 os.makedirs('site2',exist_ok=True); shutil.rmtree('site2'); shutil.copytree('base','site2')
-for x,y in [('st1.jpg','step-oil.jpg'),('st3.jpg','step-glide.jpg'),('st4.jpg','step-release.jpg'),('skinlean-site/media/4fe128bd8622863ae9982f9babf992a3.jpg','step-kit.jpg'),('d/up/glow.jpg','glow.jpg'),('device-cut.png','device-cut.png'),*[(f'plex-{s}-{w}.woff2',)*2 for s in('he','la') for w in(300,400,500,600)]]: shutil.copy(x,'site2/media/'+y)
+for x,y in [('st1.jpg','step-oil.jpg'),('st3.jpg','step-glide.jpg'),('st4.jpg','step-release.jpg'),('skinlean-site/media/4fe128bd8622863ae9982f9babf992a3.jpg','step-kit.jpg'),('d/up/glow.jpg','glow.jpg'),('device-cut.png','device-cut.png'),*[(f'varela-{s}.woff2',)*2 for s in('he','la')]]: shutil.copy(x,'site2/media/'+y)
 def nopick(x,app=True):
     def q(a,b):
         nonlocal x

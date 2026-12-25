@@ -1,19 +1,13 @@
 
 /* ===== עיצוב כחול-תכלת, מותאם לנייד ===== */
-@font-face{font-family:'PlexHe';font-weight:100 300;font-display:swap;src:url(/media/plex-he-300.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:'PlexHe';font-weight:100 300;font-display:swap;src:url(/media/plex-la-300.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+20AC,U+2122}
-@font-face{font-family:'PlexHe';font-weight:400;font-display:swap;src:url(/media/plex-he-400.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:'PlexHe';font-weight:400;font-display:swap;src:url(/media/plex-la-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+20AC,U+2122}
-@font-face{font-family:'PlexHe';font-weight:500;font-display:swap;src:url(/media/plex-he-500.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:'PlexHe';font-weight:500;font-display:swap;src:url(/media/plex-la-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+20AC,U+2122}
-@font-face{font-family:'PlexHe';font-weight:600 900;font-display:swap;src:url(/media/plex-he-600.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:'PlexHe';font-weight:600 900;font-display:swap;src:url(/media/plex-la-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+20AC,U+2122}
+@font-face{font-family:'VarelaR';font-weight:400;font-display:swap;src:url(/media/varela-he.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'VarelaR';font-weight:400;font-display:swap;src:url(/media/varela-la.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+20AC,U+2122}
 html,body{background:#fff}body{overflow-x:clip}
-h1,h2,h3,summary,[style*="font-weight: 700"]{font-family:'PlexHe','Rubik',sans-serif !important;font-weight:500 !important}
-button[type],button[type] *,.num,.num *,.cart,.cart *{font-family:'PlexHe','Rubik',sans-serif !important;letter-spacing:0 !important}
+h1,h2,h3,summary,[style*="font-weight: 700"]{font-family:'VarelaR','Rubik',sans-serif !important;font-weight:500 !important}
+button[type],button[type] *,.num,.num *,.cart,.cart *{font-family:'VarelaR','Rubik',sans-serif !important;letter-spacing:0 !important}
 button[type]{font-weight:500 !important}
 .w{max-width:1080px;margin:0 auto}
-.sec{padding:44px 22px;position:relative;font-family:'PlexHe','Rubik',sans-serif;color:#1C2B5A}
+.sec{padding:44px 22px;position:relative;font-family:'VarelaR','Rubik',sans-serif;color:#1C2B5A}
 .sec h2{margin:0;font-size:clamp(32px,8.6vw,46px);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
 .sec h3{margin:0;font-size:21px;line-height:1.3}
 .sec p{margin:0;font-size:17px;line-height:1.6;color:#34426E}
@@ -24,7 +18,7 @@ b,strong{font-weight:500}.sec b,.hero b{color:#1C2B5A}
 .wave.line{background:#EDF7FD}
 .wave.over{position:absolute;inset:auto 0 -1px;pointer-events:none}
 .rings{position:absolute;pointer-events:none;color:#9CD0EE;stroke-width:1}
-.hero{background:#F3FAFE;font-family:'PlexHe','Rubik',sans-serif}
+.hero{background:#F3FAFE;font-family:'VarelaR','Rubik',sans-serif}
 .hero-g{display:grid;max-width:1080px;margin:0 auto}
 .hero-v{position:relative}
 .hero-t{padding:14px 22px 34px;display:flex;flex-direction:column;gap:16px;color:#1C2B5A}
@@ -34,7 +28,7 @@ b,strong{font-weight:500}.sec b,.hero b{color:#1C2B5A}
 .pr-now{white-space:nowrap;font-size:clamp(36px,10.6vw,44px);line-height:1;font-weight:500 !important}
 .pr-side{display:flex;flex-direction:column;align-items:center;gap:5px}
 .pr-was{white-space:nowrap;font-size:17px;line-height:1;color:#56628A;text-decoration:line-through;font-weight:400 !important}
-.pr-save{transform:rotate(-6deg);font:italic 600 16px/1.2 'PlexHe',sans-serif;color:#D31F1F;white-space:nowrap}
+.pr-save{transform:rotate(-6deg);font:italic 600 16px/1.2 'VarelaR',sans-serif;color:#D31F1F;white-space:nowrap}
 .cta{width:100%;min-height:58px;border:0;border-radius:999px;background:#1C2B5A;color:#fff;font-size:19px;cursor:pointer;box-shadow:0 10px 24px rgba(47,134,189,.28)}
 .cta:hover{background:#2A3D78}
 .pay{margin:-4px 0 0;text-align:center;font-size:15px;color:#56628A}
@@ -42,7 +36,7 @@ b,strong{font-weight:500}.sec b,.hero b{color:#1C2B5A}
 .trust li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 4px}
 .trust li+li{border-inline-start:1px solid #CDE8F7}
 .trust svg{color:#2F86BD}.trust b{display:block;font-size:15px}.trust a{color:inherit;text-decoration-color:#9CD0EE;text-underline-offset:4px}
-.nums{background:#1C2B5A;color:#fff;font-family:'PlexHe','Rubik',sans-serif}
+.nums{background:#1C2B5A;color:#fff;font-family:'VarelaR','Rubik',sans-serif}
 .nums ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1080px;margin:0 auto;padding:26px 8px;text-align:center}
 .nums li{font-size:14px;line-height:1.3;padding:0 4px}.nums li+li{border-inline-start:1px solid rgba(156,208,238,.3)}
 .nums b{display:block;font-size:42px;line-height:1.1;font-weight:300 !important;color:#A9DAF5;margin-bottom:4px}.nums b *{font-weight:300 !important}
@@ -111,7 +105,7 @@ b,strong{font-weight:500}.sec b,.hero b{color:#1C2B5A}
 .order-t{display:grid;gap:18px}.order .trust li+li{border-color:#9CD0EE}
 .order small{font-size:14px;line-height:1.55;color:#34426E}
 .ck{display:grid;gap:11px;font-size:18px;line-height:1.35}.ck li{display:flex;align-items:center;gap:11px}.ck svg{flex:none;color:#2F86BD}
-#faq,#legal{font-family:'PlexHe','Rubik',sans-serif}#faq summary{font-size:18px !important}
+#faq,#legal{font-family:'VarelaR','Rubik',sans-serif}#faq summary{font-size:18px !important}
 .ask{position:relative;overflow:hidden;margin-top:36px;padding:30px 18px 18px;border-radius:32px;background:#EDF7FD;text-align:center;color:#1C2B5A}
 .ask .rings{width:380px;left:calc(50% - 190px);top:-210px}
 .ask h3{position:relative;margin:0;font-size:30px;line-height:1.2}.ask>p{position:relative;margin:4px 0 20px;font-size:16px;color:#34426E}
@@ -145,10 +139,10 @@ header>div{padding-block:4px !important}
 @media (prefers-reduced-motion:no-preference){.vs .rings circle,.order .rings circle{transform-origin:200px 200px;animation:breathe 7s ease-in-out infinite alternate}.rings circle:nth-child(2){animation-delay:-1.5s !important}.rings circle:nth-child(3){animation-delay:-3s !important}@keyframes breathe{to{transform:scale(1.06)}}}
 
 .small{font-size:15px !important;color:#2878AC !important}.big2{font-size:22px !important;color:#2878AC !important;margin-top:8px !important}
-a.cta,.cta2{display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:'PlexHe','Rubik',sans-serif;font-weight:500;box-sizing:border-box}a.cta:hover{color:#fff}
+a.cta,.cta2{display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:'VarelaR','Rubik',sans-serif;font-weight:500;box-sizing:border-box}a.cta:hover{color:#fff}
 .cta2{min-height:54px;border:1px solid #1C2B5A;border-radius:999px;color:#1C2B5A;font-size:18px}
 a.cta.sb{flex:1 1 auto;width:auto;min-height:50px;font-size:18px;box-shadow:none}
-.strip{background:#fff;font-family:'PlexHe','Rubik',sans-serif;color:#34426E}.strip ul{list-style:none;max-width:1080px;margin:0 auto;padding:22px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.strip{background:#fff;font-family:'VarelaR','Rubik',sans-serif;color:#34426E}.strip ul{list-style:none;max-width:1080px;margin:0 auto;padding:22px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
 .strip li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35}.strip svg{flex:none;color:#2F86BD}.strip b{display:block;color:#1C2B5A}
 .card .w,.about .w,.buy .w{display:grid;gap:24px}.cimg{display:block;border-radius:32px;overflow:hidden}.cimg img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover}
 .ct{display:grid;gap:14px}.ct h2{font-size:38px}.ct h3{margin-top:-8px}
